@@ -1,0 +1,96 @@
+/* V4 | a real-time celestial exhibition, keeping contrast and controls independent of the effects. */
+:root{--photon:#68f9ff;--starwhite:#f4efff}
+.hero.cinematic-hero{min-height:max(720px,100svh)}
+.hero-landscape{opacity:.67;filter:saturate(1.15)}
+.hero-scrim{background:linear-gradient(90deg,#080410fc 0%,#080410dd 27%,#08041077 52%,#08041008 76%),linear-gradient(0deg,#080610 0%,transparent 30%)}
+.hero-reactor{position:absolute;z-index:-1;pointer-events:none;right:0;top:8%;width:66%;height:86%;isolation:isolate}
+.hero-reactor:before{content:"";position:absolute;inset:13% 9%;background:radial-gradient(ellipse,#9f61ff4f 0%,#7126dc20 40%,transparent 68%);mix-blend-mode:screen}
+.hero-reactor canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 0 16px #9458fc57)}
+.reactor-readout{position:absolute;right:7%;bottom:12%;display:grid;gap:5px;text-align:right;color:#fff;background:#0a081bb5;border-right:2px solid #81effc;padding:9px 15px;font:11px var(--mono);letter-spacing:.15em}
+.reactor-readout b{font-size:13px;color:#a5f6ff;font-weight:600}
+.cinematic-hero .hero-content{max-width:620px}
+.cinematic-hero .name{letter-spacing:-.09em}
+.cinematic-hero .hero-content p{color:#fff}
+.cinematic-hero .hero-inner{padding-right:20px}
+.section-gfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.73;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 87%,transparent)}
+.gfx-zone{position:relative;isolation:isolate;overflow:hidden}
+.gfx-zone>.container{position:relative;z-index:1}
+.gfx-zone .section-heading{position:relative}
+.gfx-zone .section-heading:after{content:"";display:block;height:1px;margin-top:25px;background:linear-gradient(90deg,#9d5dff00,#b5a1ff85,#6ff6ff85,#9d5dff00);transform:scaleX(var(--section-line,.12));transform-origin:left;pointer-events:none}
+.gfx-zone .section-heading-row{flex-wrap:wrap}
+.gfx-zone .section-heading-row:after{flex:0 0 100%;margin:0}
+.gfx-zone .identity-panel,.gfx-zone .skill-detail,.gfx-zone .lab-panel,.gfx-zone .journey{background-color:#120d20;box-shadow:0 18px 55px #05020c80}
+.cinema-passage{height:clamp(280px,40vw,520px)}
+.cinema-passage .passage-vignette{background:linear-gradient(180deg,#0a0713 0%,transparent 13%,transparent 87%,#0b0813 100%)}
+.project-orbit{--orb-color:#b89bff;background:radial-gradient(ellipse at 50% 39%,#6e32a93e,transparent 53%),radial-gradient(ellipse at 50% 86%,#17306150,transparent 65%),#090716;border-color:#a481df68;border-radius:24px;box-shadow:inset 0 0 70px #1f15558c,0 15px 50px #0005}
+.orbit-stage{height:690px;perspective:1000px}
+.orbit-floor{display:none}
+#orbitTrack{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.orbit-hud{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font:12px var(--mono);letter-spacing:.13em;color:#e6dcff;z-index:3;pointer-events:none}
+.orbit-hud span:last-child{background:#12152c;border:1px solid #9af5ff80;color:#a3f8ff;padding:7px 10px;border-radius:7px}
+.project-orbit .project-card{top:204px;width:min(485px,46%);min-height:430px;border-radius:22px;background:linear-gradient(135deg,#241b3c,#100d20);border:1px solid #c5aaff8c;box-shadow:0 14px 44px #0009}
+.project-orbit .project-card .project-art{height:210px;min-height:210px}
+.project-orbit .project-card .project-content{padding:20px 24px;display:flex;flex-direction:column}
+.project-orbit .project-card .project-content p{display:block;font-size:16px;line-height:1.52;overflow:visible}
+.project-orbit .project-card .project-type{font-size:13px;color:#eaceff}
+.project-orbit .project-card .tag{font-size:12px}
+.project-orbit .project-card .project-link{font-size:15px;min-height:38px}
+.project-orbit .project-card.is-front{border:1px solid #e6d6ff;box-shadow:0 24px 65px #000d,0 0 45px #a66bf968,0 0 0 3px #aa8fff24}
+.project-orbit .project-card:not(.is-front){filter:brightness(.87) saturate(1.10);box-shadow:0 14px 30px #000b}
+.project-orbit .project-card:not(.is-front):hover{filter:brightness(1.15)}
+.project-orbit .project-card.is-front:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff2;pointer-events:none}
+.orbit-controls{background:linear-gradient(180deg,#120d2200,#120d22);padding:10px 14px 0}
+.orbit-control-center{min-width:125px}
+.orbit-arrow{min-width:48px;width:48px;height:48px;background:#2d2450;border-color:#c9b0ff}
+.orbit-help{max-width:540px;color:#e3daf4}
+.project-orbit.empty .orbit-hud,.project-orbit.empty #orbitTrack{display:none}
+.project-orbit.single .project-card{top:55px}
+@media(max-width:1000px){.project-orbit .project-card{top:192px;min-height:390px;width:min(425px,56%)}.project-orbit .project-card .project-art{height:185px;min-height:185px}}
+@media(max-width:750px){.hero-reactor{right:-4%;top:0;width:95%;height:56%}.reactor-readout{display:none}.hero-scrim{background:linear-gradient(180deg,transparent 8%,#08041044 26%,#080410d9 52%,#080410 85%)}.project-orbit .project-card{top:176px;width:65%}}
+@media(max-width:650px){
+ .hero.cinematic-hero{min-height:max(720px,100svh);padding-bottom:52px}
+ .hero-reactor{width:100%;height:49%;right:0;top:55px}
+ .hero-landscape{inset:0 -8% 10%;background-position:65% top;opacity:.77}
+ .cinematic-hero .hero-content{padding-top:clamp(240px,44svh,360px)}
+ .cinematic-hero .hero-inner{padding-inline:20px}
+ .cinematic-hero .name{font-size:clamp(4.15rem,20vw,7rem)}
+ .cinematic-hero .hero-content p{font-size:16px;line-height:1.53}
+ .cinematic-hero .hero-cta{display:flex;flex-wrap:wrap}.hero-cta .button{min-height:48px}
+ .cinematic-hero .hero-outlined{font-size:clamp(2rem,8.6vw,3.5rem)}
+ .project-orbit .project-card{top:162px;width:88%;min-height:385px;border-radius:17px}
+ .project-orbit .project-card .project-art{height:165px;min-height:165px}
+ .project-orbit .project-card .project-content{padding:16px 15px}
+ .project-orbit .project-card .project-content p{font-size:15px;line-height:1.46}
+ .project-orbit .project-card h3{font-size:1.65rem}
+ .project-orbit .project-card .tag{font-size:12px}
+ .project-orbit .project-card .project-type{font-size:12px}
+ .project-orbit .project-card .project-link{font-size:14px}
+ .orbit-hud{font-size:10px;left:13px;right:13px;top:12px}
+ .orbit-stage{height:580px}
+ .orbit-help{font-size:14px;line-height:1.45}
+ .orbit-controls{gap:10px}
+ .orbit-dot{width:23px;height:30px}
+ .gfx-zone .section-heading h2{line-height:1.1}
+ .gfx-zone .section-heading:after{margin-top:18px}
+ .cinema-passage{height:270px}.flow-passage{height:245px}
+ .gfx-zone .section-gfx{opacity:.56}
+ .mobile-dock{padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+ .mobile-dock a,.mobile-dock button{min-height:52px}
+}
+@media(max-width:375px){.cinematic-hero .hero-content{padding-top:230px}.cinematic-hero .hero-inner{padding-inline:17px}.project-orbit .project-card{top:154px;width:88%;min-height:380px}.project-orbit .project-card h3{font-size:1.5rem}.project-orbit .project-card .project-content{padding:13px}.project-orbit .project-card .project-art{height:148px;min-height:148px}.orbit-dot{width:19px}.orbit-controls{gap:6px}}
+@media(prefers-reduced-motion:reduce){.gfx-zone .section-heading:after{transform:none}.hero-reactor canvas{filter:none}}
+body.reduced-motion .gfx-zone .section-heading:after{transform:none}
+.section-gfx{height:min(100%,840px);max-height:840px}
+@media(max-width:650px){.section-gfx{max-height:620px}}
+.project-orbit .project-card.is-front{border-color:color-mix(in srgb,var(--orb-color) 60%,white);box-shadow:0 24px 65px #000d,0 0 45px color-mix(in srgb,var(--orb-color) 40%,transparent),0 0 0 3px #aa8fff24}
+/* Keep the persistent controls outside the art and card content. */
+@media(min-width:651px){.quick-dock{left:26px!important;right:auto!important;transform:none!important;bottom:25px!important}}
+.project-orbit .orbit-arrow:focus-visible,.project-orbit .orbit-dot:focus-visible{outline:3px solid #94f6ff;outline-offset:3px}
+@media(max-width:650px){
+ .hero-reactor{height:40%;top:50px}
+ .cinematic-hero .hero-content{padding-top:clamp(218px,32svh,285px)}
+ .cinematic-hero .hero-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .cinematic-hero .hero-cta .button{font-size:13px;padding:11px 8px;white-space:normal;text-align:center;justify-content:center;gap:5px;width:100%}
+ .cinematic-hero .hero-location{font-size:12px}
+}
+@media(max-width:375px){.cinematic-hero .hero-content{padding-top:218px}.cinematic-hero .hero-cta .button{font-size:12px}}
